@@ -1,0 +1,26 @@
+[Unit]
+Description=VIX HARVEST Telegram Media Archive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vixharvest
+Group=vixharvest
+WorkingDirectory=/opt/vixharvest
+ExecStart=/bin/bash /opt/vixharvest/run.sh
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=7200
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
